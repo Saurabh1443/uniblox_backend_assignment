@@ -287,7 +287,7 @@ These hold regardless of deploy topology (single process today; multi-pod later)
 
 ## AI-assisted development
 
-Development was **AI-assisted**: each feature (cart locks, soft/hard inventory, coupons, checkout orchestrator, idempotency, report, tests, docs) was specified, reviewed, and steered by human commands and recommendations. The AI drafted and iterated code under those constraints; design choices and invariant ownership stayed with the author.
+Development was **AI-assisted**: each feature (cart locks, soft/hard inventory, coupons, checkout orchestrator, idempotency, report, tests, docs) was specified, reviewed, and steered by me. The AI drafted and iterated code under those constraints; design choices and invariant ownership stayed with the author.
 
 **Example of correcting the AI:** On concurrent idempotency, an early suggestion treated unique-constraint `IntegrityError` as “client should use a different key.” That is wrong: the loser of the insert race must `select_for_update` the existing row and **replay** (same hash) or **409** (mismatch / in progress)—never invent a new key. Other steered corrections: XOR `order_id`/`user_id` validation in the **view** (not the service); concurrency tests use `TransactionTestCase` + threads because `TestCase` wraps each test in a transaction that other threads cannot see.
 
